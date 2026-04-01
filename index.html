@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DataPrep Academy — ADY1100</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+ 
+*{box-sizing:border-box;margin:0;padding:0;}
+ 
+:root{
+  --bg:#07090f;
+  --surface:#0e1117;
+  --surface2:#141820;
+  --surface3:#1c2230;
+  --border:#ffffff0f;
+  --border2:#ffffff18;
+  --accent:#3b82f6;
+  --accent2:#6366f1;
+  --accent-glow:#3b82f620;
+  --text:#e8eaf0;
+  --text2:#8b92a8;
+  --text3:#4a5168;
+  --green:#22c55e;
+  --red:#ef4444;
+  --yellow:#f59e0b;
+  --easy:#22c55e;
+  --medium:#f59e0b;
+  --hard:#ef4444;
+  --font:'DM Sans',sans-serif;
+  --font-head:'Syne',sans-serif;
+  --font-mono:'JetBrains Mono',monospace;
+  --radius:12px;
+  --radius-lg:18px;
+  --radius-xl:24px;
+}
+ 
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:16px;line-height:1.65;min-height:100vh;}
+ 
+/* ── Scrollbar ── */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--surface);}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:99px;}
+ 
+/* ── Layout ── */
+.screen{display:none;min-height:100vh;}
+.screen.active{display:flex;flex-direction:column;}
+ 
+/* ══════════════════════════════════════
+   PANTALLA 1 — INICIO
+══════════════════════════════════════ */
+#screen-home{
+  align-items:center;justify-content:center;
+  padding:2rem 1rem;
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, #1e3a5f22 0%, transparent 70%);
+}
+ 
+.home-inner{max-width:680px;width:100%;text-align:center;}
+ 
+.badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--surface2);border:1px solid var(--border2);
+  border-radius:99px;padding:6px 16px;font-size:13px;
+  color:var(--accent);font-family:var(--font-mono);
+  margin-bottom:2rem;letter-spacing:.5px;
+}
+.badge-dot{width:7px;height:7px;background:var(--accent);border-radius:50%;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(.8);}}
+ 
+.home-title{
+  font-family:var(--font-head);
+  font-size:clamp(2.2rem,6vw,3.8rem);
+  font-weight:800;line-height:1.1;
+  margin-bottom:1rem;
+  background:linear-gradient(135deg,#e8eaf0 0%,#8b9ec7 50%,#3b82f6 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+ 
+.home-sub{color:var(--text2);font-size:1.05rem;margin-bottom:2.5rem;max-width:500px;margin-left:auto;margin-right:auto;}
+ 
+.topics-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:10px;margin-bottom:2.5rem;
+}
+.topic-chip{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:var(--radius);padding:12px 14px;
+  font-size:13px;color:var(--text2);text-align:left;
+  transition:all .2s;cursor:default;
+}
+.topic-chip:hover{border-color:var(--accent);color:var(--text);}
+.topic-chip-icon{font-size:18px;margin-bottom:6px;display:block;}
+ 
+.btn-primary{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--accent);color:#fff;
+  border:none;border-radius:var(--radius);
+  padding:16px 36px;font-size:1rem;font-weight:500;
+  font-family:var(--font);cursor:pointer;
+  transition:all .2s;box-shadow:0 0 30px var(--accent-glow);
+}
+.btn-primary:hover{background:#2563eb;transform:translateY(-1px);box-shadow:0 0 40px #3b82f640;}
+.btn-primary:active{transform:translateY(0);}
+ 
+.btn-secondary{
+  display:inline-flex;align-items:center;gap:8px;
+  background:transparent;color:var(--text2);
+  border:1px solid var(--border2);border-radius:var(--radius);
+  padding:12px 24px;font-size:.9rem;font-family:var(--font);
+  cursor:pointer;transition:all .2s;
+}
+.btn-secondary:hover{border-color:var(--border2);color:var(--text);background:var(--surface2);}
+ 
+/* ══════════════════════════════════════
+   PANTALLA 2 — CONFIGURACIÓN
+══════════════════════════════════════ */
+#screen-config{padding:2rem 1rem;align-items:center;}
+.config-inner{max-width:640px;width:100%;}
+ 
+.page-header{margin-bottom:2.5rem;}
+.page-header h2{font-family:var(--font-head);font-size:1.9rem;font-weight:700;margin-bottom:.4rem;}
+.page-header p{color:var(--text2);font-size:.95rem;}
+ 
+.config-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:24px;margin-bottom:16px;
+}
+.config-label{font-size:.8rem;font-weight:500;color:var(--text3);text-transform:uppercase;letter-spacing:.8px;margin-bottom:14px;}
+ 
+/* Difficulty selector */
+.diff-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.diff-btn{
+  background:var(--surface2);border:2px solid var(--border);
+  border-radius:var(--radius);padding:16px 10px;text-align:center;
+  cursor:pointer;transition:all .2s;
+}
+.diff-btn .diff-icon{font-size:22px;display:block;margin-bottom:6px;}
+.diff-btn .diff-name{font-size:.85rem;font-weight:500;color:var(--text2);}
+.diff-btn .diff-desc{font-size:.72rem;color:var(--text3);margin-top:3px;}
+.diff-btn.active-easy{border-color:var(--easy);background:#22c55e12;}
+.diff-btn.active-easy .diff-name{color:var(--easy);}
+.diff-btn.active-medium{border-color:var(--medium);background:#f59e0b12;}
+.diff-btn.active-medium .diff-name{color:var(--medium);}
+.diff-btn.active-hard{border-color:var(--hard);background:#ef444412;}
+.diff-btn.active-hard .diff-name{color:var(--hard);}
+ 
+/* Quantity slider */
+.slider-row{display:flex;align-items:center;gap:16px;}
+.slider-val{
+  font-family:var(--font-mono);font-size:1.5rem;font-weight:500;
+  color:var(--accent);min-width:42px;text-align:center;
+}
+input[type=range]{
+  flex:1;-webkit-appearance:none;appearance:none;
+  height:5px;background:var(--surface3);border-radius:99px;outline:none;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;
+  width:20px;height:20px;background:var(--accent);
+  border-radius:50%;cursor:pointer;border:3px solid var(--bg);
+  box-shadow:0 0 10px var(--accent-glow);
+}
+ 
+/* Timer */
+.timer-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+.timer-toggle{
+  width:48px;height:26px;background:var(--surface3);border-radius:99px;
+  border:none;cursor:pointer;position:relative;transition:background .2s;flex-shrink:0;
+}
+.timer-toggle::after{
+  content:'';position:absolute;width:20px;height:20px;
+  background:#fff;border-radius:50%;top:3px;left:3px;
+  transition:transform .2s;
+}
+.timer-toggle.on{background:var(--accent);}
+.timer-toggle.on::after{transform:translateX(22px);}
+.timer-label{font-size:.9rem;color:var(--text2);}
+ 
+.time-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
+.time-chip{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:var(--radius);padding:8px 16px;font-size:.85rem;
+  color:var(--text2);cursor:pointer;transition:all .2s;
+  font-family:var(--font-mono);
+}
+.time-chip.active{border-color:var(--accent);color:var(--accent);background:var(--accent-glow);}
+.time-chip:disabled,.time-chip.disabled{opacity:.3;pointer-events:none;}
+ 
+/* Question types */
+.qtype-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.qtype-btn{
+  background:var(--surface2);border:2px solid var(--border);
+  border-radius:var(--radius);padding:14px 10px;text-align:center;
+  cursor:pointer;transition:all .2s;
+}
+.qtype-btn .qt-icon{font-size:20px;display:block;margin-bottom:5px;}
+.qtype-btn .qt-name{font-size:.78rem;color:var(--text2);font-weight:500;}
+.qtype-btn.qt-active{border-color:var(--accent2);background:#6366f112;}
+.qtype-btn.qt-active .qt-name{color:#a5b4fc;}
+ 
+/* ══════════════════════════════════════
+   PANTALLA 3 — PRUEBA
+══════════════════════════════════════ */
+#screen-quiz{padding:0;flex-direction:column;}
+ 
+.quiz-topbar{
+  background:var(--surface);border-bottom:1px solid var(--border);
+  padding:14px 20px;display:flex;align-items:center;
+  justify-content:space-between;gap:16px;flex-wrap:wrap;
+  position:sticky;top:0;z-index:10;
+}
+.quiz-meta{font-size:.82rem;color:var(--text3);font-family:var(--font-mono);}
+.quiz-meta strong{color:var(--text);}
+ 
+.timer-display{
+  display:flex;align-items:center;gap:8px;
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:var(--radius);padding:8px 16px;
+  font-family:var(--font-mono);font-size:1rem;font-weight:500;
+}
+.timer-display.urgent{border-color:var(--red);color:var(--red);animation:urgentPulse 1s infinite;}
+@keyframes urgentPulse{0%,100%{background:var(--surface2);}50%{background:#ef444410;}}
+ 
+.progress-bar-wrap{height:3px;background:var(--surface3);position:relative;}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .4s ease;}
+ 
+.quiz-body{
+  flex:1;display:flex;align-items:flex-start;justify-content:center;
+  padding:2rem 1rem;
+}
+.question-card{
+  max-width:700px;width:100%;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-xl);padding:32px;
+}
+ 
+.q-type-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.73rem;font-family:var(--font-mono);letter-spacing:.5px;
+  text-transform:uppercase;padding:4px 12px;border-radius:99px;
+  margin-bottom:16px;
+}
+.tag-mc{background:#3b82f615;color:#93c5fd;border:1px solid #3b82f630;}
+.tag-tf{background:#6366f115;color:#c4b5fd;border:1px solid #6366f130;}
+.tag-open{background:#22c55e15;color:#86efac;border:1px solid #22c55e30;}
+ 
+.q-difficulty-tag{
+  display:inline-flex;margin-left:8px;
+  font-size:.7rem;font-family:var(--font-mono);
+  padding:3px 10px;border-radius:99px;
+}
+.dif-easy{background:#22c55e15;color:#86efac;border:1px solid #22c55e25;}
+.dif-medium{background:#f59e0b15;color:#fcd34d;border:1px solid #f59e0b25;}
+.dif-hard{background:#ef444415;color:#fca5a5;border:1px solid #ef444425;}
+ 
+.q-text{
+  font-size:1.12rem;line-height:1.65;
+  color:var(--text);margin-bottom:24px;font-weight:400;
+}
+ 
+/* Options */
+.options-list{display:flex;flex-direction:column;gap:10px;margin-bottom:24px;}
+.option-btn{
+  background:var(--surface2);border:2px solid var(--border);
+  border-radius:var(--radius);padding:16px 18px;
+  text-align:left;cursor:pointer;
+  color:var(--text2);font-size:.95rem;font-family:var(--font);
+  transition:all .2s;display:flex;align-items:center;gap:14px;
+}
+.option-btn:hover:not(:disabled){border-color:var(--border2);color:var(--text);background:var(--surface3);}
+.option-btn.selected{border-color:var(--accent);color:var(--text);background:var(--accent-glow);}
+.option-btn.correct{border-color:var(--green);color:var(--green);background:#22c55e12;}
+.option-btn.incorrect{border-color:var(--red);color:var(--red);background:#ef444412;}
+.option-btn:disabled{cursor:default;}
+.option-key{
+  min-width:28px;height:28px;border-radius:7px;
+  background:var(--surface3);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.78rem;font-family:var(--font-mono);font-weight:500;
+  flex-shrink:0;transition:all .2s;
+}
+.option-btn.selected .option-key{background:var(--accent);border-color:var(--accent);color:#fff;}
+.option-btn.correct .option-key{background:var(--green);border-color:var(--green);color:#fff;}
+.option-btn.incorrect .option-key{background:var(--red);border-color:var(--red);color:#fff;}
+ 
+/* Open answer */
+.open-textarea{
+  width:100%;background:var(--surface2);border:2px solid var(--border);
+  border-radius:var(--radius);padding:16px;
+  color:var(--text);font-family:var(--font);font-size:.95rem;
+  resize:vertical;min-height:120px;outline:none;
+  transition:border-color .2s;line-height:1.6;
+}
+.open-textarea:focus{border-color:var(--accent);}
+.open-textarea:disabled{opacity:.6;cursor:default;}
+ 
+/* Nav buttons */
+.quiz-nav{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:12px;margin-top:4px;
+}
+.btn-nav{
+  display:inline-flex;align-items:center;gap:8px;
+  border-radius:var(--radius);padding:12px 22px;
+  font-size:.9rem;font-family:var(--font);cursor:pointer;
+  transition:all .2s;font-weight:500;
+}
+.btn-nav-back{
+  background:transparent;border:1px solid var(--border2);color:var(--text2);
+}
+.btn-nav-back:hover{background:var(--surface2);color:var(--text);}
+.btn-nav-next{
+  background:var(--accent);border:none;color:#fff;
+  box-shadow:0 0 20px var(--accent-glow);
+}
+.btn-nav-next:hover{background:#2563eb;}
+.btn-nav-submit{
+  background:var(--green);border:none;color:#fff;
+  box-shadow:0 0 20px #22c55e20;
+}
+.btn-nav-submit:hover{background:#16a34a;}
+ 
+/* Mini progress dots */
+.dot-progress{
+  display:flex;gap:5px;flex-wrap:wrap;max-width:200px;
+}
+.dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--surface3);border:1px solid var(--border);
+  transition:all .3s;
+}
+.dot.answered{background:var(--accent);}
+.dot.current{background:var(--accent);box-shadow:0 0 6px var(--accent);}
+ 
+/* ══════════════════════════════════════
+   PANTALLA 4 — RESULTADOS
+══════════════════════════════════════ */
+#screen-results{padding:2rem 1rem;align-items:center;}
+.results-inner{max-width:780px;width:100%;}
+ 
+.score-hero{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-xl);padding:36px;margin-bottom:24px;
+  text-align:center;
+  background:radial-gradient(ellipse 70% 60% at 50% 0%, #1e3a5f18 0%, transparent 70%),var(--surface);
+}
+.score-ring{
+  width:140px;height:140px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;margin:0 auto 20px;
+  border:4px solid var(--border);position:relative;
+}
+.score-ring-fill{
+  position:absolute;inset:0;border-radius:50%;
+  border:4px solid transparent;
+}
+.score-pct{font-family:var(--font-head);font-size:2.8rem;font-weight:800;}
+.score-label{font-size:.8rem;color:var(--text3);font-family:var(--font-mono);}
+.score-title{font-family:var(--font-head);font-size:1.6rem;font-weight:700;margin-bottom:.4rem;}
+.score-desc{color:var(--text2);font-size:.95rem;}
+ 
+.stats-row{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:12px;
+  margin-top:24px;
+}
+.stat-box{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:var(--radius);padding:16px;text-align:center;
+}
+.stat-num{font-family:var(--font-head);font-size:1.8rem;font-weight:700;}
+.stat-lbl{font-size:.75rem;color:var(--text3);margin-top:3px;}
+.stat-num.green{color:var(--green);}
+.stat-num.red{color:var(--red);}
+.stat-num.blue{color:var(--accent);}
+ 
+.results-list{display:flex;flex-direction:column;gap:14px;margin-bottom:24px;}
+.result-item{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-lg);overflow:hidden;
+}
+.result-header{
+  padding:18px 20px;display:flex;align-items:flex-start;gap:14px;
+  cursor:pointer;
+}
+.result-icon{
+  width:32px;height:32px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;flex-shrink:0;
+}
+.result-icon.ok{background:#22c55e18;color:var(--green);}
+.result-icon.fail{background:#ef444418;color:var(--red);}
+.result-q-text{font-size:.9rem;color:var(--text);line-height:1.5;flex:1;}
+.result-toggle{color:var(--text3);font-size:18px;transition:transform .2s;flex-shrink:0;}
+.result-toggle.open{transform:rotate(180deg);}
+ 
+.result-body{
+  padding:0 20px 20px;display:none;
+  border-top:1px solid var(--border);padding-top:16px;
+}
+.result-body.open{display:block;}
+.result-row{margin-bottom:10px;}
+.result-row-label{font-size:.72rem;text-transform:uppercase;letter-spacing:.6px;color:var(--text3);font-family:var(--font-mono);margin-bottom:4px;}
+.result-row-val{font-size:.9rem;line-height:1.5;padding:10px 14px;border-radius:8px;}
+.rr-correct{background:#22c55e12;color:#86efac;border:1px solid #22c55e20;}
+.rr-incorrect{background:#ef444412;color:#fca5a5;border:1px solid #ef444420;}
+.rr-explanation{background:var(--surface2);color:var(--text2);border:1px solid var(--border);}
+ 
+.results-actions{display:flex;gap:12px;flex-wrap:wrap;}
+.btn-action{
+  flex:1;min-width:160px;display:flex;align-items:center;justify-content:center;gap:8px;
+  border-radius:var(--radius);padding:14px 24px;
+  font-size:.95rem;font-family:var(--font);cursor:pointer;font-weight:500;
+  transition:all .2s;
+}
+.btn-action-primary{background:var(--accent);border:none;color:#fff;box-shadow:0 0 20px var(--accent-glow);}
+.btn-action-primary:hover{background:#2563eb;}
+.btn-action-secondary{background:transparent;border:1px solid var(--border2);color:var(--text2);}
+.btn-action-secondary:hover{background:var(--surface2);color:var(--text);}
+ 
+/* ── Responsive ── */
+@media(max-width:520px){
+  .stats-row{grid-template-columns:repeat(3,1fr);}
+  .diff-grid,.qtype-grid{grid-template-columns:1fr 1fr;}
+  .quiz-topbar{padding:10px 14px;}
+  .question-card{padding:22px 16px;}
+  .score-hero{padding:24px 16px;}
+}
+ 
+/* ── Utility ── */
+.hidden{display:none!important;}
+.mt-8{margin-top:8px;}
+.mt-16{margin-top:16px;}
+.flex-center{display:flex;align-items:center;justify-content:center;}
+.gap-8{gap:8px;}
+.section-title{
+  font-family:var(--font-head);font-size:1.1rem;font-weight:600;
+  color:var(--text);margin-bottom:16px;display:flex;align-items:center;gap:8px;
+}
+.divider{height:1px;background:var(--border);margin:24px 0;}
+</style>
+</head>
+<body>
+ 
+<!-- ════════════════════════════════════════
+     PANTALLA 1 — INICIO
+════════════════════════════════════════ -->
+<div id="screen-home" class="screen active">
+  <div class="home-inner">
+    <div class="badge">
+      <span class="badge-dot"></span>
+      ADY1100 · Preprocesamiento de Datos
+    </div>
+    <h1 class="home-title">DataPrep<br>Academy</h1>
+    <p class="home-sub">Plataforma de estudio inteligente para preparar tu prueba de Preprocesamiento de Datos con preguntas basadas directamente en tu material de cátedra.</p>
+ 
+    <div class="topics-grid">
+      <div class="topic-chip"><span class="topic-chip-icon">🔬</span>EDA & Estadística Descriptiva</div>
+      <div class="topic-chip"><span class="topic-chip-icon">📐</span>CRISP-DM & Metodología</div>
+      <div class="topic-chip"><span class="topic-chip-icon">🎯</span>Outliers & Detección</div>
+      <div class="topic-chip"><span class="topic-chip-icon">🔗</span>Correlación & Pearson/Spearman</div>
+      <div class="topic-chip"><span class="topic-chip-icon">🐍</span>Python & Pandas</div>
+      <div class="topic-chip"><span class="topic-chip-icon">⚙️</span>Ingeniería de Características</div>
+    </div>
+ 
+    <button class="btn-primary" onclick="goToConfig()">
+      Configurar Prueba
+      <span>→</span>
+    </button>
+  </div>
+</div>
+ 
+<!-- ════════════════════════════════════════
+     PANTALLA 2 — CONFIGURACIÓN
+════════════════════════════════════════ -->
+<div id="screen-config" class="screen">
+  <div class="config-inner">
+    <div class="page-header">
+      <h2>Configura tu prueba</h2>
+      <p>Personaliza la dificultad, cantidad y tiempo según tus necesidades.</p>
+    </div>
+ 
+    <!-- Dificultad -->
+    <div class="config-card">
+      <div class="config-label">Nivel de dificultad</div>
+      <div class="diff-grid">
+        <div class="diff-btn" id="diff-easy" onclick="setDiff('easy')">
+          <span class="diff-icon">🟢</span>
+          <div class="diff-name">Fácil</div>
+          <div class="diff-desc">Definiciones y conceptos básicos</div>
+        </div>
+        <div class="diff-btn" id="diff-medium" onclick="setDiff('medium')">
+          <span class="diff-icon">🟡</span>
+          <div class="diff-name">Medio</div>
+          <div class="diff-desc">Comprensión y aplicación</div>
+        </div>
+        <div class="diff-btn" id="diff-hard" onclick="setDiff('hard')">
+          <span class="diff-icon">🔴</span>
+          <div class="diff-name">Difícil</div>
+          <div class="diff-desc">Análisis y casos prácticos</div>
+        </div>
+      </div>
+    </div>
+ 
+    <!-- Tipos de pregunta -->
+    <div class="config-card">
+      <div class="config-label">Tipos de pregunta</div>
+      <div class="qtype-grid">
+        <div class="qtype-btn qt-active" id="qt-mc" onclick="toggleQType('mc')">
+          <span class="qt-icon">🔘</span>
+          <div class="qt-name">Opción Múltiple</div>
+        </div>
+        <div class="qtype-btn qt-active" id="qt-tf" onclick="toggleQType('tf')">
+          <span class="qt-icon">✅</span>
+          <div class="qt-name">Verdadero / Falso</div>
+        </div>
+        <div class="qtype-btn qt-active" id="qt-open" onclick="toggleQType('open')">
+          <span class="qt-icon">✍️</span>
+          <div class="qt-name">Conceptual</div>
+        </div>
+      </div>
+    </div>
+ 
+    <!-- Cantidad -->
+    <div class="config-card">
+      <div class="config-label">Cantidad de preguntas</div>
+      <div class="slider-row">
+        <span class="slider-val" id="q-count-val">10</span>
+        <input type="range" id="q-count-slider" min="5" max="30" value="10" step="1"
+               oninput="document.getElementById('q-count-val').textContent=this.value">
+        <span style="font-size:.8rem;color:var(--text3);min-width:40px;">máx 30</span>
+      </div>
+    </div>
+ 
+    <!-- Temporizador -->
+    <div class="config-card">
+      <div class="config-label">Temporizador</div>
+      <div class="timer-row">
+        <button class="timer-toggle on" id="timer-toggle" onclick="toggleTimer()"></button>
+        <span class="timer-label" id="timer-label">Activado</span>
+      </div>
+      <div class="time-chips mt-16" id="time-chips">
+        <div class="time-chip active" onclick="setTime(5,this)">5 min</div>
+        <div class="time-chip" onclick="setTime(10,this)">10 min</div>
+        <div class="time-chip" onclick="setTime(15,this)">15 min</div>
+        <div class="time-chip" onclick="setTime(30,this)">30 min</div>
+      </div>
+    </div>
+ 
+    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+      <button class="btn-secondary" onclick="goHome()" style="flex:1;justify-content:center;">← Volver</button>
+      <button class="btn-primary" onclick="startQuiz()" style="flex:2;justify-content:center;">Iniciar Prueba →</button>
+    </div>
+  </div>
+</div>
+ 
+<!-- ════════════════════════════════════════
+     PANTALLA 3 — PRUEBA
+════════════════════════════════════════ -->
+<div id="screen-quiz" class="screen">
+  <div class="quiz-topbar">
+    <div class="quiz-meta">Pregunta <strong id="q-current">1</strong> de <strong id="q-total">10</strong></div>
+    <div class="dot-progress" id="dot-progress"></div>
+    <div class="timer-display hidden" id="timer-box">
+      <span>⏱</span>
+      <span id="timer-text">00:00</span>
+    </div>
+    <button class="btn-secondary" style="padding:8px 14px;font-size:.8rem;" onclick="confirmSubmit()">Finalizar</button>
+  </div>
+  <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progress-fill" style="width:0%"></div></div>
+ 
+  <div class="quiz-body">
+    <div class="question-card" id="question-card">
+      <!-- Contenido generado por JS -->
+    </div>
+  </div>
+</div>
+ 
+<!-- ════════════════════════════════════════
+     PANTALLA 4 — RESULTADOS
+════════════════════════════════════════ -->
+<div id="screen-results" class="screen">
+  <div class="results-inner">
+    <div class="score-hero">
+      <div class="score-ring" id="score-ring">
+        <span class="score-pct" id="score-pct">—</span>
+        <span class="score-label">LOGRO</span>
+      </div>
+      <div class="score-title" id="score-title">—</div>
+      <div class="score-desc" id="score-desc">—</div>
+      <div class="stats-row">
+        <div class="stat-box">
+          <div class="stat-num green" id="stat-correct">—</div>
+          <div class="stat-lbl">Correctas</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num red" id="stat-wrong">—</div>
+          <div class="stat-lbl">Incorrectas</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num blue" id="stat-total-r">—</div>
+          <div class="stat-lbl">Total</div>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="section-title">📋 Revisión detallada</div>
+    <div class="results-list" id="results-list"></div>
+ 
+    <div class="results-actions">
+      <button class="btn-action btn-action-secondary" onclick="goToConfig()">⚙️ Nueva configuración</button>
+      <button class="btn-action btn-action-primary" onclick="retryQuiz()">🔄 Reintentar prueba</button>
+    </div>
+  </div>
+</div>
+ 
+<script>
+/* ═══════════════════════════════════════════════════════════
+   BANCO DE PREGUNTAS — Basado en material ADY1100 DuocUC
+   Tema: Preprocesamiento de Datos
+   ═══════════════════════════════════════════════════════════ */
+ 
+const QUESTION_BANK = [
+ 
+  /* ─── FÁCIL — Opción Múltiple ─── */
+  {
+    id:1, type:'mc', difficulty:'easy',
+    text:'¿Cuáles son los DOS objetivos principales del preprocesamiento de datos en ADY1100?',
+    options:['Entrenar modelos y publicarlos','Extraer conocimiento de los datos (EDA) y preparar datos para Machine Learning','Visualizar datos y calcular estadísticas','Crear bases de datos y limpiar textos'],
+    correct:1,
+    explanation:'Según la introducción de la asignatura, el preprocesamiento tiene dos objetivos claros: (1) Extraer conocimiento lidiando con problemas comunes (EDA) y (2) Preparar los datos para que algoritmos de Machine Learning puedan utilizarlos.'
+  },
+  {
+    id:2, type:'mc', difficulty:'easy',
+    text:'¿Qué significa el acrónimo CRISP-DM?',
+    options:['Critical Research In Statistical Data Mining','Cross Industry Standard Process for Data Mining','Creative Integrated System for Predictive Data Modeling','Comprehensive Research and Integrated Statistical Data Method'],
+    correct:1,
+    explanation:'CRISP-DM significa Cross Industry Standard Process for Data Mining. Es una iniciativa financiada por la Comunidad Europea que unió diferentes empresas para desarrollar una plataforma estándar para Minería de Datos.'
+  },
+  {
+    id:3, type:'mc', difficulty:'easy',
+    text:'¿Qué son los "outliers" o valores atípicos en un conjunto de datos?',
+    options:['Valores que se encuentran exactamente en la media','Valores extremos que están fuera del rango esperado y son diferentes del resto','Valores duplicados que deben eliminarse siempre','Los primeros registros del dataset'],
+    correct:1,
+    explanation:'Los outliers son valores extremos que están fuera del rango de lo esperado y que son diferentes del resto de los datos. Pueden surgir por error de medición, corrupción de datos o ser una observación atípica verdadera.'
+  },
+  {
+    id:4, type:'mc', difficulty:'easy',
+    text:'¿Qué mide el coeficiente de correlación de Pearson?',
+    options:['La causalidad entre dos variables','La relación o asociación lineal entre dos variables numéricas','La frecuencia de ocurrencia de cada variable','La dispersión individual de una variable'],
+    correct:1,
+    explanation:'El coeficiente de correlación de Pearson mide la relación o asociación LINEAL entre dos variables numéricas. Da una estimación de la correlación que siempre está en la misma escala (entre -1 y 1), pero NO implica causalidad.'
+  },
+  {
+    id:5, type:'mc', difficulty:'easy',
+    text:'¿Qué hace la función df.describe() en Pandas?',
+    options:['Elimina valores nulos del DataFrame','Proporciona un resumen estadístico instantáneo del DataFrame','Genera gráficos de las variables','Convierte tipos de datos automáticamente'],
+    correct:1,
+    explanation:'df.describe() en Pandas genera un resumen estadístico instantáneo que incluye métricas como media, desviación estándar, mínimo, cuartiles y máximo para las variables numéricas del DataFrame.'
+  },
+  {
+    id:6, type:'mc', difficulty:'easy',
+    text:'¿Qué fase de CRISP-DM es considerada la MÁS IMPORTANTE?',
+    options:['Preparación de datos','Modelado','Comprensión del negocio','Evaluación'],
+    correct:2,
+    explanation:'La Comprensión del negocio es la etapa más importante de CRISP-DM. Si no se comprende correctamente el negocio o problema, no servirá pasar a las siguientes etapas. Todo el proyecto gira en torno a este entendimiento inicial.'
+  },
+  {
+    id:7, type:'mc', difficulty:'easy',
+    text:'¿Cuáles son las tres opciones principales para tratar los outliers detectados?',
+    options:['Eliminar, reemplazar y duplicar','Ignorar, truncar y winsorizar','Normalizar, estandarizar y codificar','Imputar, escalar y codificar'],
+    correct:1,
+    explanation:'Las tres opciones ante los outliers son: Ignorar (no considerarlos en el análisis estadístico), Truncar (eliminar un porcentaje de valores extremos) y Winsorizar (reemplazar los valores extremos por un percentil determinado).'
+  },
+  {
+    id:8, type:'mc', difficulty:'easy',
+    text:'¿Para qué tipo de variables se utiliza la V de Cramér?',
+    options:['Variables numéricas continuas','Variables ordinales con distribución normal','Variables categóricas','Variables de series de tiempo'],
+    correct:2,
+    explanation:'La V de Cramér se utiliza para medir la asociación entre variables CATEGÓRICAS. Usa una tabla de contingencia y el valor chi-cuadrado. Cuando V=0 no hay asociación; cuanto más cercano a 1, más fuerte es la asociación.'
+  },
+  {
+    id:9, type:'mc', difficulty:'easy',
+    text:'¿Cuál es la definición de Machine Learning según Arthur Samuel (1959)?',
+    options:['Un sistema que ejecuta instrucciones explícitas de manera rápida','Un campo de estudio que da a los computadores la habilidad de aprender sin ser explícitamente programados','Un lenguaje de programación para análisis de datos','Una base de datos que almacena patrones estadísticos'],
+    correct:1,
+    explanation:'Arthur Samuel (1959) definió Machine Learning como "Un campo de estudio que le da a los computadores la habilidad de aprender sin ser explícitamente programado". Esta definición enfatiza la capacidad de aprendizaje autónomo.'
+  },
+  {
+    id:10, type:'mc', difficulty:'easy',
+    text:'¿Qué herramienta visual se utiliza para detectar outliers mostrando cuartiles y valores extremos?',
+    options:['Gráfico de barras','Gráfico de torta','Diagrama de caja y bigotes (Boxplot)','Histograma de frecuencias'],
+    correct:2,
+    explanation:'El Diagrama de Caja y Bigotes (Boxplot) muestra los cuartiles y los valores atípicos mediante puntos fuera de los "bigotes". Es junto con el Scatter Plot una de las herramientas visuales más intuitivas para detectar outliers.'
+  },
+ 
+  /* ─── FÁCIL — Verdadero/Falso ─── */
+  {
+    id:11, type:'tf', difficulty:'easy',
+    text:'La etapa de "Preparación de datos" en CRISP-DM es la que demanda MÁS tiempo en un proyecto de datos.',
+    options:['Verdadero','Falso'],
+    correct:0,
+    explanation:'VERDADERO. La Preparación de Datos es la etapa que demanda más tiempo en el proyecto. En proyectos reales, esta fase puede consumir entre el 70% y 80% del tiempo total del proyecto, ya que incluye limpieza, transformación y selección de características.'
+  },
+  {
+    id:12, type:'tf', difficulty:'easy',
+    text:'Siempre se recomienda eliminar los datos que son considerados outliers.',
+    options:['Verdadero','Falso'],
+    correct:1,
+    explanation:'FALSO. No siempre lo recomendado es eliminar los datos outliers. Se debe tener mucho cuidado, especialmente si el tamaño de la muestra es pequeño. Las opciones son Ignorar, Truncar o Winsorizar, y la decisión depende del contexto y la experticia en el dominio.'
+  },
+  {
+    id:13, type:'tf', difficulty:'easy',
+    text:'El coeficiente de correlación de Pearson se puede utilizar con cualquier tipo de distribución de datos.',
+    options:['Verdadero','Falso'],
+    correct:1,
+    explanation:'FALSO. El coeficiente de Pearson se usa específicamente cuando los datos se distribuyen NORMALMENTE y cuando se busca medir relaciones LINEALES. Para datos ordinales o distribuciones no normales, se debe usar Spearman.'
+  },
+  {
+    id:14, type:'tf', difficulty:'easy',
+    text:'La correlación entre dos variables implica necesariamente que existe una relación de causalidad.',
+    options:['Verdadero','Falso'],
+    correct:1,
+    explanation:'FALSO. La correlación mide la asociación estadística entre variables, pero NO implica causalidad. Dos variables pueden estar correlacionadas sin que una cause a la otra. Este es un error conceptual fundamental en estadística.'
+  },
+  {
+    id:15, type:'tf', difficulty:'easy',
+    text:'La Regla de los 3 Sigmas establece que en una distribución normal, el 99.7% de los datos se encuentran dentro de 3 desviaciones estándar de la media.',
+    options:['Verdadero','Falso'],
+    correct:0,
+    explanation:'VERDADERO. La Regla de los 3 Sigmas (también llamada regla empírica) establece que en una distribución normal, el 99.7% de los datos se encuentran dentro del rango μ ± 3σ. Los puntos fuera de este rango se consideran outliers.'
+  },
+ 
+  /* ─── FÁCIL — Conceptual ─── */
+  {
+    id:16, type:'open', difficulty:'easy',
+    text:'Explica con tus propias palabras qué es el Análisis Exploratorio de Datos (EDA) y por qué es importante.',
+    modelAnswer:'El EDA (Exploratory Data Analysis) es la etapa inicial de análisis donde se exploran y comprenden los datos antes de modelar. Es importante porque permite: detectar valores nulos y outliers, entender la distribución de las variables, identificar correlaciones, y garantizar la calidad e integridad de los datos. Sin un buen EDA, cualquier modelo de ML puede producir resultados incorrectos o sesgados.',
+    explanation:'El EDA no es un mero trámite visual, sino una auditoría de la integridad de la información. Incluye estadísticas descriptivas, visualizaciones y la identificación de problemas de calidad de datos que deben resolverse antes de pasar al modelado.'
+  },
+  {
+    id:17, type:'open', difficulty:'easy',
+    text:'¿Cuáles son las tres causas principales por las que pueden aparecer outliers en un dataset?',
+    modelAnswer:'Las tres causas principales son: (1) Error de medición o entrada de datos: cuando el dato fue registrado incorrectamente; (2) Corrupción de los datos: cuando hay problemas en el almacenamiento o transferencia; (3) Observación de un valor atípico verdadero: cuando el dato es real pero genuinamente extremo respecto a la distribución.',
+    explanation:'Cada causa requiere un tratamiento distinto. Un error de medición puede eliminarse, pero un valor atípico verdadero podría ser la observación más importante del dataset. Por eso es crucial el juicio experto antes de actuar.'
+  },
+ 
+  /* ─── MEDIO — Opción Múltiple ─── */
+  {
+    id:18, type:'mc', difficulty:'medium',
+    text:'¿Cuál es la fórmula correcta para calcular los límites del Rango Intercuartílico (IQR) para detectar outliers?',
+    options:['Inferior: Q2 - 1.5×IQR / Superior: Q2 + 1.5×IQR','Inferior: Q1 - 1.5×IQR / Superior: Q3 + 1.5×IQR','Inferior: Q1 - 2×IQR / Superior: Q3 + 2×IQR','Inferior: Q0 - 1.5×IQR / Superior: Q4 + 1.5×IQR'],
+    correct:1,
+    explanation:'Los límites IQR para detectar outliers son: Límite Inferior = Q1 - 1.5×IQR y Límite Superior = Q3 + 1.5×IQR. Donde IQR = Q3 - Q1. Los valores por debajo del límite inferior o por encima del superior se consideran outliers.'
+  },
+  {
+    id:19, type:'mc', difficulty:'medium',
+    text:'¿Qué problema causa la multicolinealidad en los modelos de Machine Learning?',
+    options:['Aumenta la velocidad de entrenamiento del modelo','Causa inestabilidad en los coeficientes, sobreajuste y reduce la interpretabilidad','Mejora la precisión de las predicciones','No tiene impacto significativo en el rendimiento'],
+    correct:1,
+    explanation:'La multicolinealidad ocurre cuando dos o más variables independientes están fuertemente correlacionadas. Esto causa: inestabilidad en los coeficientes del modelo, problemas de sobreajuste (overfitting), reducción de la interpretabilidad y variables que aportan información redundante.'
+  },
+  {
+    id:20, type:'mc', difficulty:'medium',
+    text:'¿Cuándo se recomienda usar el coeficiente de Spearman en lugar de Pearson?',
+    options:['Cuando los datos son numéricos y siguen distribución normal','Cuando se trabaja con variables ordinales o cuando los datos no cumplen normalidad','Cuando se tienen más de 1000 observaciones','Cuando se quiere medir asociación entre variables categóricas'],
+    correct:1,
+    explanation:'Spearman se usa con variables ORDINALES o cuando NO se cumple la suposición de normalidad. A diferencia de Pearson, Spearman trabaja con los RANGOS de los datos, no requiere distribución normal y puede capturar relaciones monótonas no necesariamente lineales.'
+  },
+  {
+    id:21, type:'mc', difficulty:'medium',
+    text:'¿Qué técnica de winsorización del 5% implica hacer al conjunto de datos?',
+    options:['Eliminar el 5% de todos los registros aleatoriamente','El 5% más bajo se sustituye por el valor del percentil 5, y el 5% más alto por el valor del percentil 95','Reducir todos los valores un 5%','Agregar un 5% de ruido aleatorio a los datos'],
+    correct:1,
+    explanation:'En la winsorización al 5%, el 5% más bajo de los puntos de datos se sustituye por el valor del percentil 5, y el 5% más alto se sustituye por el valor del percentil 95. A diferencia del truncamiento, los datos NO se eliminan sino que se REEMPLAZAN.'
+  },
+  {
+    id:22, type:'mc', difficulty:'medium',
+    text:'¿Cuál es la diferencia principal entre "Truncar" y "Winsorizar" al tratar outliers?',
+    options:['No hay diferencia, son sinónimos','Truncar elimina los valores extremos; Winsorizar los reemplaza por valores de percentil','Truncar reemplaza valores; Winsorizar los elimina','Truncar se usa solo para outliers negativos; Winsorizar para positivos'],
+    correct:1,
+    explanation:'La diferencia clave: TRUNCAR elimina/ignora los valores más extremos definidos por un porcentaje (ej. 10%: se elimina el valor extremo menor y mayor). WINSORIZAR NO elimina los valores, sino que los REEMPLAZA por el valor de un percentil determinado (ej. 5% → reemplaza por percentil 5 o 95).'
+  },
+  {
+    id:23, type:'mc', difficulty:'medium',
+    text:'¿Cuál herramienta de Scikit-Learn implementa el método LOF (Local Outlier Factor)?',
+    options:['OutlierDetector','LocalOutlierFactor','IsolationForest','AnomalyDetector'],
+    correct:1,
+    explanation:'La biblioteca Scikit-Learn proporciona una implementación del LOF a través de la clase LocalOutlierFactor. Esta técnica utiliza la idea de los vecinos más cercanos para detectar aislamiento en espacios multidimensionales, asignando a cada ejemplo una puntuación de atipicidad.'
+  },
+  {
+    id:24, type:'mc', difficulty:'medium',
+    text:'¿Qué tipo de asimetría (skewness) es más común en variables como "Ventas" o "Precios"?',
+    options:['Asimetría a la izquierda (negativa)','Distribución perfectamente simétrica','Asimetría a la derecha (positiva)','Asimetría bimodal'],
+    correct:2,
+    explanation:'Las variables como "Ventas" o "Precios" típicamente presentan asimetría a la DERECHA (positiva). Esto se observa como una "cola larga" hacia los positivos, donde la gran mayoría de registros tienen valores bajos y solo unos pocos (outliers reales) generan el grueso del volumen.'
+  },
+  {
+    id:25, type:'mc', difficulty:'medium',
+    text:'En el dataset de Videogame Sales (vgsales.csv), un error común es que la columna "Year" se carga como tipo float. ¿Qué proceso de preprocesamiento se debe aplicar?',
+    options:['Eliminar la columna Year del análisis','Realizar un casting (conversión de tipo) a integer','Reemplazar los valores por la media','Aplicar One-Hot Encoding a la columna'],
+    correct:1,
+    explanation:'El error común es que "Year" se carga como float cuando debería ser integer. Un paso de preprocesamiento obligatorio es el CASTING a integer para asegurar la integridad temporal de los datos. Este es un ejemplo de limpieza de tipos de datos.'
+  },
+  {
+    id:26, type:'mc', difficulty:'medium',
+    text:'¿Qué función de Pandas se recomienda para analizar la distribución de frecuencias en variables categóricas?',
+    options:['df.info()','df.describe()','df.value_counts()','df.groupby()'],
+    correct:2,
+    explanation:'df.value_counts() es la función recomendada para el análisis de frecuencia en variables categóricas. Muestra cuántas veces aparece cada categoría. Junto con df.info() (detecta nulos) y df.describe() (estadísticas numéricas), forman el kit básico de diagnóstico.'
+  },
+  {
+    id:27, type:'mc', difficulty:'medium',
+    text:'¿Cuál es la razón principal por la que la MEDIANA es más adecuada que la MEDIA para describir distribuciones como salarios?',
+    options:['La mediana es más fácil de calcular','La mediana no se ve afectada por valores extremos (outliers), representando mejor el centro real de los datos','La mediana siempre coincide con el tercer cuartil','La mediana es igual a la media en distribuciones asimétricas'],
+    correct:1,
+    explanation:'La MEDIANA es más robusta porque no se ve afectada por los outliers. En salarios, unos pocos sueldos muy altos pueden elevar artificialmente la media, dando una imagen distorsionada. La mediana representa el valor central real de la distribución, siendo más honesta con la realidad de los datos.'
+  },
+ 
+  /* ─── MEDIO — Verdadero/Falso ─── */
+  {
+    id:28, type:'tf', difficulty:'medium',
+    text:'El LOF (Local Outlier Factor) funciona mejor en espacios de alta dimensionalidad, mejorando su precisión a medida que aumenta el número de características.',
+    options:['Verdadero','Falso'],
+    correct:1,
+    explanation:'FALSO. El LOF puede volverse MENOS confiable a medida que aumenta el número de características. Esto se conoce como la "maldición de la dimensionalidad" (curse of dimensionality). El método puede funcionar bien en baja dimensionalidad, pero pierde efectividad en espacios de alta dimensión.'
+  },
+  {
+    id:29, type:'tf', difficulty:'medium',
+    text:'En el análisis de correlación, si dos variables tienen un coeficiente de Pearson de r=0.9, significa que están altamente correlacionadas y una de ellas podría ser candidata a eliminarse para evitar multicolinealidad.',
+    options:['Verdadero','Falso'],
+    correct:0,
+    explanation:'VERDADERO. Un coeficiente de Pearson de r=0.9 indica una correlación positiva muy fuerte. Variables altamente correlacionadas aportan información redundante y generalmente son candidatas a ser eliminadas (una de ellas) para evitar multicolinealidad, que degrada la estabilidad e interpretabilidad del modelo.'
+  },
+  {
+    id:30, type:'tf', difficulty:'medium',
+    text:'Los gráficos de torta son la mejor opción para visualizar variables con alta cardinalidad (muchas categorías).',
+    options:['Verdadero','Falso'],
+    correct:1,
+    explanation:'FALSO. Los gráficos de torta suelen ser confusos e inútiles ante alta cardinalidad. Según el material de ADY1100, se reservan EXCLUSIVAMENTE para variables binarias o de muy baja cardinalidad. Para comparar muchas categorías, los gráficos de BARRAS son superiores.'
+  },
+  {
+    id:31, type:'tf', difficulty:'medium',
+    text:'El transformador personalizado "UnknownDisplacer" en Scikit-Learn se usa para convertir cadenas como "unknown" en np.nan, permitiendo su gestión estandarizada como valores nulos.',
+    options:['Verdadero','Falso'],
+    correct:0,
+    explanation:'VERDADERO. El UnknownDisplacer es un custom transformer que maneja inconsistencias semánticas, convirtiendo cadenas como "unknown" o "desconocido" en np.nan. Esto permite que Pandas gestione los nulos de manera estandarizada como parte del pipeline de preprocesamiento.'
+  },
+ 
+  /* ─── MEDIO — Conceptual ─── */
+  {
+    id:32, type:'open', difficulty:'medium',
+    text:'Compara los tres tipos de correlación (Pearson, Spearman y V de Cramér) indicando para qué tipo de variable se usa cada uno y una situación de aplicación práctica.',
+    modelAnswer:'Pearson: para variables numéricas continuas con distribución normal, mide relaciones lineales (ej. altura vs. peso). Spearman: para variables ordinales o numéricas sin normalidad, mide relaciones monótonas usando rangos (ej. calificación de películas vs. popularidad). V de Cramér: para variables categóricas, usa tablas de contingencia y chi-cuadrado (ej. nivel de estudios vs. tipo de empleo).',
+    explanation:'Elegir el método de correlación incorrecto puede llevar a conclusiones erróneas. Pearson asume normalidad y linealidad, Spearman es más robusto y V de Cramér es la única opción válida para datos categóricos.'
+  },
+  {
+    id:33, type:'open', difficulty:'medium',
+    text:'Describe el flujo de las 6 fases de CRISP-DM y explica por qué en ADY1100 solo se trabaja hasta la tercera fase.',
+    modelAnswer:'Las fases son: (1) Comprensión del negocio - identificar el problema y objetivos; (2) Comprensión de los datos - recolección y exploración inicial; (3) Preparación de los datos - limpieza, transformación y selección; (4) Modelado; (5) Evaluación; (6) Implementación. En ADY1100 se trabaja hasta la fase 3 porque el foco de la asignatura es el PREPROCESAMIENTO: aprender a preparar los datos correctamente antes de que sean entregados a algoritmos de ML, que se verán en asignaturas posteriores.',
+    explanation:'CRISP-DM es un modelo cíclico y robusto. La preparación de datos es la fase más costosa en tiempo, y dominarla es fundamental antes de pasar al modelado.'
+  },
+ 
+  /* ─── DIFÍCIL — Opción Múltiple ─── */
+  {
+    id:34, type:'mc', difficulty:'hard',
+    text:'Un dataset de precios de viviendas tiene las variables "superficie_total" y "superficie_habitable" con r=0.97 de Pearson. Al construir un modelo de regresión, ¿cuál es la consecuencia directa de mantener AMBAS variables y qué acción deberías tomar?',
+    options:['No hay consecuencia; ambas variables aportan información complementaria y deben mantenerse','La multicolinealidad causará inestabilidad en los coeficientes del modelo; se debe eliminar una de las dos variables para reducir redundancia','El modelo mejora su precisión al tener más información; siempre es mejor más variables','Se debe aplicar winsorización a ambas variables antes de incluirlas'],
+    correct:1,
+    explanation:'Con r=0.97, existe una multicolinealidad extrema. Mantener ambas variables causará: coeficientes inestables y difíciles de interpretar, sobreajuste (overfitting) del modelo, y redundancia informacional. La acción correcta es eliminar UNA de las variables (la que aporte menos contexto de negocio), ya que aportan prácticamente la misma información al modelo.'
+  },
+  {
+    id:35, type:'mc', difficulty:'hard',
+    text:'En un pipeline profesional de Scikit-Learn, ¿por qué es crítico aplicar la imputación con SimpleImputer(strategy="median") en el pipeline NUMÉRICO en lugar de la media?',
+    options:['Porque la mediana es computacionalmente más rápida que la media','Porque la mediana es robusta frente a outliers, evitando que valores extremos distorsionen la imputación de los nulos','Porque Scikit-Learn no soporta strategy="mean" en pipelines','Porque la media solo se puede usar en variables categóricas'],
+    correct:1,
+    explanation:'La mediana es el indicador de ROBUSTEZ por excelencia. Si un feature numérico tiene outliers (común en datos reales como salarios o ventas), imputar con la MEDIA introduciría un sesgo, ya que la media se ve distorsionada por los valores extremos. La mediana representa el centro real de los datos independientemente de los outliers.'
+  },
+  {
+    id:36, type:'mc', difficulty:'hard',
+    text:'¿Cuál es la diferencia conceptual entre un pipeline numérico y un pipeline categórico en ColumnTransformer, y por qué se necesitan rutas separadas?',
+    options:['No hay diferencia; el ColumnTransformer aplica la misma transformación a todas las columnas','El numérico usa imputación por mediana + escalamiento estándar; el categórico usa imputación por moda + One-Hot Encoding, porque cada tipo de dato requiere transformaciones específicas','El pipeline numérico solo aplica escalamiento; el categórico solo elimina nulos','Se separan únicamente por razones de velocidad computacional'],
+    correct:1,
+    explanation:'Se necesitan rutas diferenciadas porque los tipos de datos requieren transformaciones específicas: Pipeline Numérico: Imputación por MEDIANA (robusto a outliers) + escalamiento estándar. Pipeline Categórico: Imputación por MODA (most_frequent) + One-Hot Encoding. Mezclar estas transformaciones o aplicarlas de forma genérica puede provocar data leakage o resultados incorrectos.'
+  },
+  {
+    id:37, type:'mc', difficulty:'hard',
+    text:'Un analista tiene un dataset con las siguientes características: variable Y con asimetría positiva fuerte, presencia de outliers en el 8% superior y desea medir la correlación con una variable ordinal Z. ¿Cuál es el flujo de preprocesamiento correcto?',
+    options:['Pearson para correlación + eliminación de outliers + normalización','Winsorización al 8% en Y + Spearman para correlación (dado que Z es ordinal y Y no es normal)','LOF para detectar outliers + Pearson para correlación + One-Hot para Z','Truncamiento al 50% + V de Cramér para la correlación'],
+    correct:1,
+    explanation:'El flujo correcto es: (1) Winsorizar Y al 8% (reemplaza los valores extremos del 8% superior con el percentil 92, manteniendo los datos sin eliminarlos), (2) Usar Spearman porque Z es ordinal y además Y tiene asimetría positiva fuerte (no cumple normalidad). Pearson requeriría que ambas variables sean normales y la relación sea lineal.'
+  },
+  {
+    id:38, type:'mc', difficulty:'hard',
+    text:'¿Qué es la "maldición de la dimensionalidad" y cómo se relaciona con la detección de outliers mediante LOF?',
+    options:['Es un error de programación que ocurre con datasets grandes; LOF lo soluciona automáticamente','A medida que aumenta el número de características, el espacio se vuelve más disperso y los conceptos de "vecindad" pierden significado, haciendo que LOF sea menos confiable en alta dimensionalidad','Es el proceso de aumentar artificialmente las dimensiones del dataset para mejorar LOF','Solo afecta a algoritmos de regresión, no a la detección de outliers'],
+    correct:1,
+    explanation:'La "maldición de la dimensionalidad" (curse of dimensionality) describe cómo, a medida que aumenta el número de dimensiones/características, el volumen del espacio crece tan rápido que los datos se vuelven muy dispersos. Para LOF, esto implica que la noción de "vecinos cercanos" pierde sentido, ya que todos los puntos empiezan a estar relativamente equidistantes, degradando la capacidad de detectar outliers locales.'
+  },
+ 
+  /* ─── DIFÍCIL — Verdadero/Falso ─── */
+  {
+    id:39, type:'tf', difficulty:'hard',
+    text:'Si el coeficiente de correlación de Pearson entre dos variables es r=0, se puede concluir con certeza que no existe ningún tipo de relación entre ellas.',
+    options:['Verdadero','Falso'],
+    correct:1,
+    explanation:'FALSO. r=0 solo indica que NO existe relación LINEAL entre las variables. Las variables podrían tener una asociación no lineal (cuadrática, exponencial, etc.) que Pearson no detecta. Por eso el material indica que "las variables pueden tener una asociación que no sea lineal, en cuyo caso el coeficiente de correlación puede no ser una métrica útil".'
+  },
+  {
+    id:40, type:'tf', difficulty:'hard',
+    text:'En un pipeline profesional de Scikit-Learn, aplicar fit() y transform() sobre el conjunto de TEST con los parámetros aprendidos del TRAIN es la práctica correcta para evitar el "data leakage".',
+    options:['Verdadero','Falso'],
+    correct:0,
+    explanation:'VERDADERO. Esta es precisamente la razón de usar Pipelines: el fit() se realiza SOLO con datos de TRAIN, aprendiendo los parámetros (media, desviación, etc.) y luego transform() se aplica tanto a TRAIN como a TEST con esos parámetros. Si se hace fit() con TEST, se introduce data leakage, donde el modelo "ve" información del futuro durante el entrenamiento.'
+  },
+  {
+    id:41, type:'tf', difficulty:'hard',
+    text:'La ingeniería de características puede generar nuevas variables a partir de las existentes, como derivar la "antigüedad" de una propiedad a partir de su año de construcción, aumentando el poder predictivo del modelo.',
+    options:['Verdadero','Falso'],
+    correct:0,
+    explanation:'VERDADERO. La Ingeniería de Características (Feature Engineering) transforma datos existentes en variables con mayor poder predictivo. El ejemplo de la "antigüedad" es clásico: en lugar de usar el año de construcción directamente, calcular (año_actual - año_construcción) puede ser mucho más informativo para un modelo de predicción de precios.'
+  },
+  {
+    id:42, type:'tf', difficulty:'hard',
+    text:'En la correlación de Spearman, ρ=−1 indica que cuando una variable aumenta, la otra aumenta con la misma proporcionalidad.',
+    options:['Verdadero','Falso'],
+    correct:1,
+    explanation:'FALSO. ρ=−1 indica una relación DECRECIENTE perfecta: cuando una variable aumenta, la otra DISMINUYE de forma perfectamente monótona. La relación CRECIENTE perfecta corresponde a ρ=1. Es el valor ρ=0 el que indica ausencia de relación monótona.'
+  },
+ 
+  /* ─── DIFÍCIL — Conceptual ─── */
+  {
+    id:43, type:'open', difficulty:'hard',
+    text:'Un data scientist recibe un dataset de salarios de empleados con una distribución fuertemente asimétrica positiva y encuentra que el 5% superior de los datos corresponde a ejecutivos con sueldos 40 veces mayores que la mediana. ¿Cómo argumentarías la decisión de winsorizar vs. truncar, y qué impacto tiene cada técnica en las estadísticas descriptivas posteriores?',
+    modelAnswer:'Argumentación: WINSORIZAR es preferible en este caso porque los ejecutivos son datos REALES y válidos, no errores. Truncar los eliminaría, perdiendo información valiosa sobre el negocio. Al winsorizar al 5%, los sueldos extremos se reemplazan por el percentil 95, manteniendo esos registros en el dataset pero limitando su influencia. Impacto: con winsorización la media disminuye (menos influencia de extremos), la desviación estándar se reduce, y el análisis es más representativo del grueso de empleados. Con truncamiento, se reduce el n y se pierde información sobre el segmento ejecutivo, lo que podría ser inapropiado éticamente si el análisis tiene fines remunerativos.',
+    explanation:'La decisión entre ignorar, truncar y winsorizar debe considerar: el tamaño muestral, si el outlier es error o dato real, el propósito del análisis y las implicaciones éticas. No existe una respuesta única correcta sin contexto de negocio.'
+  },
+  {
+    id:44, type:'open', difficulty:'hard',
+    text:'Explica cómo la eliminación de variables altamente correlacionadas contribuye a evitar el sobreajuste (overfitting) y mejora la interpretabilidad del modelo. Incluye un ejemplo práctico.',
+    modelAnswer:'La multicolinealidad hace que el modelo asigne coeficientes inestables a variables redundantes, ya que el optimizador "no sabe cómo distribuir el peso" entre dos variables que dicen lo mismo. Esto causa overfitting: el modelo aprende peculiaridades del training set que no generalizan. Al eliminar una variable correlacionada (ej. si "superficie_total" y "superficie_habitable" tienen r=0.97, se elimina una), el modelo es más simple, los coeficientes son más estables e interpretables, se requiere menos datos de entrenamiento y generaliza mejor. Prácticamente: si se conservan ambas, el modelo puede atribuir +1000 a superficie_total y -980 a superficie_habitable, coeficientes que no tienen sentido pero minimizan el error de train.',
+    explanation:'La reducción de dimensionalidad por correlación es una defensa estratégica contra el overfitting. El principio de la navaja de Occam aplica: entre dos modelos con similar desempeño, preferir el más simple.'
+  },
+  {
+    id:45, type:'open', difficulty:'hard',
+    text:'¿Qué diferencia a un proyecto de datos amateur de uno profesional en términos de pipeline de preprocesamiento? Describe los elementos clave que harían que un pipeline de Scikit-Learn sea considerado de nivel industrial.',
+    modelAnswer:'Un pipeline industrial incluye: (1) Custom transformers (BaseEstimator + TransformerMixin) para lógicas específicas como UnknownDisplacer; (2) ColumnTransformer con rutas diferenciadas (numérica y categórica); (3) Imputación robusta (mediana para numéricos, moda para categóricos); (4) Manejo de data leakage: fit solo en TRAIN; (5) OutlierHandler para detectar y tratar outliers de forma reproducible; (6) One-Hot Encoding para categóricas; (7) Escalamiento estándar para numéricas; (8) Documentación y reproducibilidad. Un proyecto amateur aplica transformaciones manuales sin considerar leakage, sin separar tipos de datos y sin clases reutilizables.',
+    explanation:'La diferencia entre un modelo "de juguete" y una solución industrial radica en la robustez, reproducibilidad y ética del pipeline. Cada transformación debe ser justificada y documentada.'
+  }
+];
+ 
+/* ═══════════════════════════════════════════════════════════
+   ESTADO DE LA APLICACIÓN
+   ═══════════════════════════════════════════════════════════ */
+let state = {
+  difficulty: null,
+  qTypes: {mc: true, tf: true, open: true},
+  qCount: 10,
+  timerEnabled: true,
+  timerMinutes: 5,
+  quiz: [],
+  current: 0,
+  answers: {},
+  timerInterval: null,
+  timeLeft: 0,
+  submitted: false,
+  lastConfig: null
+};
+ 
+/* ═══════════════════════════════════════════════════════════
+   NAVEGACIÓN
+   ═══════════════════════════════════════════════════════════ */
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => {
+    s.classList.remove('active');
+    s.style.display = '';
+  });
+  const target = document.getElementById(id);
+  target.classList.add('active');
+  window.scrollTo(0, 0);
+}
+ 
+function goHome() { showScreen('screen-home'); }
+function goToConfig() { showScreen('screen-config'); }
+ 
+/* ═══════════════════════════════════════════════════════════
+   CONFIGURACIÓN
+   ═══════════════════════════════════════════════════════════ */
+function setDiff(d) {
+  state.difficulty = d;
+  ['easy','medium','hard'].forEach(x => {
+    const el = document.getElementById('diff-'+x);
+    el.className = 'diff-btn';
+    if(x === d) el.classList.add('active-'+x);
+  });
+}
+ 
+function toggleQType(t) {
+  state.qTypes[t] = !state.qTypes[t];
+  const el = document.getElementById('qt-'+t);
+  el.classList.toggle('qt-active', state.qTypes[t]);
+}
+ 
+let timerOn = true;
+function toggleTimer() {
+  timerOn = !timerOn;
+  state.timerEnabled = timerOn;
+  const btn = document.getElementById('timer-toggle');
+  const lbl = document.getElementById('timer-label');
+  const chips = document.getElementById('time-chips');
+  btn.classList.toggle('on', timerOn);
+  lbl.textContent = timerOn ? 'Activado' : 'Desactivado';
+  chips.style.opacity = timerOn ? '1' : '0.3';
+  chips.style.pointerEvents = timerOn ? 'auto' : 'none';
+}
+ 
+function setTime(min, el) {
+  state.timerMinutes = min;
+  document.querySelectorAll('.time-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+}
+ 
+/* ═══════════════════════════════════════════════════════════
+   INICIAR PRUEBA
+   ═══════════════════════════════════════════════════════════ */
+function startQuiz() {
+  if (!state.difficulty) { alert('Por favor selecciona un nivel de dificultad.'); return; }
+  const activeTypes = Object.keys(state.qTypes).filter(t => state.qTypes[t]);
+  if (activeTypes.length === 0) { alert('Selecciona al menos un tipo de pregunta.'); return; }
+ 
+  state.qCount = parseInt(document.getElementById('q-count-slider').value);
+ 
+  // Filtrar por dificultad y tipos activos
+  let pool = QUESTION_BANK.filter(q =>
+    q.difficulty === state.difficulty && activeTypes.includes(q.type)
+  );
+ 
+  // Si no hay suficientes, complementar con las disponibles
+  if (pool.length === 0) {
+    pool = QUESTION_BANK.filter(q => activeTypes.includes(q.type));
+  }
+ 
+  // Mezclar y tomar la cantidad deseada
+  pool = shuffle(pool);
+  state.quiz = pool.slice(0, Math.min(state.qCount, pool.length));
+  state.current = 0;
+  state.answers = {};
+  state.submitted = false;
+  state.lastConfig = {...state};
+ 
+  // Guardar config para retry
+  state.lastConfig = {
+    difficulty: state.difficulty,
+    qTypes: {...state.qTypes},
+    qCount: state.qCount,
+    timerEnabled: state.timerEnabled,
+    timerMinutes: state.timerMinutes,
+    quiz: [...state.quiz]
+  };
+ 
+  buildDotProgress();
+  renderQuestion();
+  setupTimer();
+  showScreen('screen-quiz');
+}
+ 
+function shuffle(arr) {
+  const a = [...arr];
+  for(let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+ 
+/* ═══════════════════════════════════════════════════════════
+   TEMPORIZADOR
+   ═══════════════════════════════════════════════════════════ */
+function setupTimer() {
+  clearInterval(state.timerInterval);
+  const box = document.getElementById('timer-box');
+  if (!state.timerEnabled) { box.classList.add('hidden'); return; }
+  box.classList.remove('hidden');
+  state.timeLeft = state.timerMinutes * 60;
+  updateTimerDisplay();
+  state.timerInterval = setInterval(() => {
+    state.timeLeft--;
+    updateTimerDisplay();
+    if (state.timeLeft <= 60) {
+      document.getElementById('timer-box').classList.add('urgent');
+    }
+    if (state.timeLeft <= 0) {
+      clearInterval(state.timerInterval);
+      submitQuiz(true);
+    }
+  }, 1000);
+}
+ 
+function updateTimerDisplay() {
+  const m = Math.floor(state.timeLeft / 60).toString().padStart(2,'0');
+  const s = (state.timeLeft % 60).toString().padStart(2,'0');
+  document.getElementById('timer-text').textContent = m + ':' + s;
+}
+ 
+/* ═══════════════════════════════════════════════════════════
+   RENDER DE PREGUNTAS
+   ═══════════════════════════════════════════════════════════ */
+function renderQuestion() {
+  const q = state.quiz[state.current];
+  const total = state.quiz.length;
+  const answered = state.answers[state.current];
+ 
+  document.getElementById('q-current').textContent = state.current + 1;
+  document.getElementById('q-total').textContent = total;
+ 
+  const pct = ((state.current) / total) * 100;
+  document.getElementById('progress-fill').style.width = pct + '%';
+ 
+  updateDots();
+ 
+  const typeMap = {mc:'🔘 Opción Múltiple', tf:'✅ Verdadero / Falso', open:'✍️ Conceptual'};
+  const tagClass = {mc:'tag-mc', tf:'tag-tf', open:'tag-open'};
+  const difTag = {easy:'dif-easy', medium:'dif-medium', hard:'dif-hard'};
+  const difLabel = {easy:'Fácil', medium:'Medio', hard:'Difícil'};
+ 
+  let optionsHTML = '';
+  if (q.type === 'mc' || q.type === 'tf') {
+    const letters = ['A','B','C','D','E'];
+    optionsHTML = `<div class="options-list">` +
+      q.options.map((opt, i) => {
+        let cls = 'option-btn';
+        if (answered !== undefined && answered === i) cls += ' selected';
+        return `<button class="${cls}" onclick="selectOption(${i})" ${state.submitted ? 'disabled' : ''}>
+          <span class="option-key">${letters[i]}</span>
+          ${escapeHtml(opt)}
+        </button>`;
+      }).join('') +
+    `</div>`;
+  } else {
+    const val = answered !== undefined ? escapeHtml(answered) : '';
+    optionsHTML = `
+      <textarea class="open-textarea" id="open-answer" placeholder="Escribe tu respuesta aquí..." ${state.submitted ? 'disabled' : ''}
+        oninput="saveOpenAnswer(this.value)">${val}</textarea>
+      ${q.modelAnswer ? `<div class="mt-16">
+        <div style="font-size:.75rem;color:var(--text3);font-family:var(--font-mono);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;">Respuesta modelo (referencia)</div>
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:12px 14px;font-size:.85rem;color:var(--text2);line-height:1.6;display:${state.submitted?'block':'none'}" id="model-answer-box">${escapeHtml(q.modelAnswer)}</div>
+        ${!state.submitted ? `<button onclick="document.getElementById('model-answer-box').style.display='block';this.style.display='none'" style="background:transparent;border:1px solid var(--border2);color:var(--text3);border-radius:8px;padding:8px 16px;font-size:.8rem;cursor:pointer;font-family:var(--font);">Ver respuesta modelo</button>` : ''}
+      </div>` : ''}`;
+  }
+ 
+  const isLast = state.current === total - 1;
+  const navHTML = `
+    <div class="quiz-nav">
+      <button class="btn-nav btn-nav-back" onclick="navigate(-1)" ${state.current===0?'disabled style="opacity:.4;cursor:default"':''}>← Anterior</button>
+      ${isLast && !state.submitted
+        ? `<button class="btn-nav btn-nav-submit" onclick="confirmSubmit()">Finalizar prueba ✓</button>`
+        : `<button class="btn-nav btn-nav-next" onclick="navigate(1)" ${state.current===total-1?'disabled style="opacity:.4"':''}>Siguiente →</button>`
+      }
+    </div>`;
+ 
+  document.getElementById('question-card').innerHTML = `
+    <div>
+      <span class="q-type-tag ${tagClass[q.type]}">${typeMap[q.type]}</span>
+      <span class="q-difficulty-tag ${difTag[q.difficulty]}">${difLabel[q.difficulty]}</span>
+    </div>
+    <div class="q-text">${escapeHtml(q.text)}</div>
+    ${optionsHTML}
+    ${navHTML}
+  `;
+}
+ 
+function escapeHtml(str) {
+  if (typeof str !== 'string') return String(str);
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+ 
+function selectOption(i) {
+  if (state.submitted) return;
+  state.answers[state.current] = i;
+  renderQuestion();
+}
+ 
+function saveOpenAnswer(val) {
+  state.answers[state.current] = val.trim();
+}
+ 
+function navigate(dir) {
+  const newIdx = state.current + dir;
+  if (newIdx >= 0 && newIdx < state.quiz.length) {
+    state.current = newIdx;
+    renderQuestion();
+  }
+}
+ 
+/* ─── Dots ─── */
+function buildDotProgress() {
+  const container = document.getElementById('dot-progress');
+  container.innerHTML = '';
+  state.quiz.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot';
+    d.id = 'dot-' + i;
+    container.appendChild(d);
+  });
+}
+ 
+function updateDots() {
+  state.quiz.forEach((_, i) => {
+    const d = document.getElementById('dot-' + i);
+    if (!d) return;
+    d.className = 'dot';
+    if (i === state.current) d.classList.add('current');
+    else if (state.answers[i] !== undefined) d.classList.add('answered');
+  });
+}
+ 
+/* ═══════════════════════════════════════════════════════════
+   ENVÍO Y RESULTADOS
+   ═══════════════════════════════════════════════════════════ */
+function confirmSubmit() {
+  const unanswered = state.quiz.length - Object.keys(state.answers).length;
+  if (unanswered > 0 && !state.submitted) {
+    if (!confirm(`Tienes ${unanswered} pregunta(s) sin responder. ¿Deseas finalizar de todas formas?`)) return;
+  }
+  submitQuiz(false);
+}
+ 
+function submitQuiz(timeUp) {
+  clearInterval(state.timerInterval);
+  state.submitted = true;
+ 
+  if (timeUp) {
+    alert('⏱ El tiempo se agotó. La prueba se ha enviado automáticamente.');
+  }
+ 
+  // Calcular puntaje (solo MC y TF se califica automáticamente)
+  let correct = 0, scorable = 0;
+  state.quiz.forEach((q, i) => {
+    if (q.type === 'mc' || q.type === 'tf') {
+      scorable++;
+      if (state.answers[i] === q.correct) correct++;
+    }
+  });
+ 
+  const total = state.quiz.length;
+  const openCount = state.quiz.filter(q => q.type === 'open').length;
+  const pct = scorable > 0 ? Math.round((correct / scorable) * 100) : null;
+ 
+  buildResults(correct, scorable, total, openCount, pct);
+  showScreen('screen-results');
+}
+ 
+function buildResults(correct, scorable, total, openCount, pct) {
+  const wrong = scorable - correct;
+ 
+  // Score ring
+  const ring = document.getElementById('score-ring');
+  const pctEl = document.getElementById('score-pct');
+  const titleEl = document.getElementById('score-title');
+  const descEl = document.getElementById('score-desc');
+ 
+  let color, emoji, title, desc;
+  if (pct === null) {
+    color = '#6366f1'; emoji = '✍️';
+    title = 'Prueba conceptual finalizada';
+    desc = 'Revisa tus respuestas con las respuestas modelo abajo.';
+    pctEl.textContent = '✓';
+  } else if (pct >= 90) {
+    color = '#22c55e'; emoji = '🏆';
+    title = '¡Excelente dominio!';
+    desc = 'Tienes un dominio sólido del preprocesamiento de datos.';
+    pctEl.textContent = pct + '%';
+  } else if (pct >= 70) {
+    color = '#3b82f6'; emoji = '👍';
+    title = 'Buen trabajo';
+    desc = 'Sigue repasando los temas donde fallaste.';
+    pctEl.textContent = pct + '%';
+  } else if (pct >= 50) {
+    color = '#f59e0b'; emoji = '📚';
+    title = 'En desarrollo';
+    desc = 'Refuerza los conceptos clave antes de la prueba.';
+    pctEl.textContent = pct + '%';
+  } else {
+    color = '#ef4444'; emoji = '💪';
+    title = 'Sigue practicando';
+    desc = 'Revisa el material y vuelve a intentarlo.';
+    pctEl.textContent = pct + '%';
+  }
+ 
+  ring.style.borderColor = color;
+  pctEl.style.color = color;
+  titleEl.textContent = emoji + ' ' + title;
+  descEl.textContent = desc;
+  document.getElementById('stat-correct').textContent = correct;
+  document.getElementById('stat-wrong').textContent = wrong + (openCount > 0 ? ' + ' + openCount + '✍' : '');
+  document.getElementById('stat-total-r').textContent = total;
+ 
+  // Lista de preguntas
+  const list = document.getElementById('results-list');
+  list.innerHTML = '';
+ 
+  state.quiz.forEach((q, i) => {
+    const userAns = state.answers[i];
+    let isCorrect = false;
+    let correctText = '';
+    let userText = '';
+    let isOpen = q.type === 'open';
+ 
+    if (isOpen) {
+      isCorrect = null; // no auto-calificable
+      correctText = q.modelAnswer || 'Ver explicación.';
+      userText = userAns || '(Sin respuesta)';
+    } else {
+      isCorrect = userAns === q.correct;
+      correctText = q.options[q.correct];
+      userText = userAns !== undefined ? q.options[userAns] : '(Sin respuesta)';
+    }
+ 
+    const iconCls = isOpen ? 'ok' : (isCorrect ? 'ok' : 'fail');
+    const iconChar = isOpen ? '✍' : (isCorrect ? '✓' : '✗');
+ 
+    const item = document.createElement('div');
+    item.className = 'result-item';
+    item.innerHTML = `
+      <div class="result-header" onclick="toggleResult(this)">
+        <div class="result-icon ${iconCls}">${iconChar}</div>
+        <div class="result-q-text">${escapeHtml(q.text)}</div>
+        <span class="result-toggle">▾</span>
+      </div>
+      <div class="result-body">
+        ${!isOpen ? `
+        <div class="result-row">
+          <div class="result-row-label">Tu respuesta</div>
+          <div class="result-row-val ${isCorrect ? 'rr-correct' : 'rr-incorrect'}">${escapeHtml(userText)}</div>
+        </div>
+        ${!isCorrect ? `<div class="result-row">
+          <div class="result-row-label">Respuesta correcta</div>
+          <div class="result-row-val rr-correct">${escapeHtml(correctText)}</div>
+        </div>` : ''}
+        ` : `
+        <div class="result-row">
+          <div class="result-row-label">Tu respuesta</div>
+          <div class="result-row-val rr-explanation">${escapeHtml(userText)}</div>
+        </div>
+        <div class="result-row">
+          <div class="result-row-label">Respuesta modelo</div>
+          <div class="result-row-val rr-correct">${escapeHtml(correctText)}</div>
+        </div>
+        `}
+        <div class="result-row">
+          <div class="result-row-label">Explicación</div>
+          <div class="result-row-val rr-explanation">${escapeHtml(q.explanation)}</div>
+        </div>
+      </div>
+    `;
+    list.appendChild(item);
+  });
+}
+ 
+function toggleResult(header) {
+  const body = header.nextElementSibling;
+  const arrow = header.querySelector('.result-toggle');
+  body.classList.toggle('open');
+  arrow.classList.toggle('open');
+}
+ 
+/* ═══════════════════════════════════════════════════════════
+   REINICIAR
+   ═══════════════════════════════════════════════════════════ */
+function retryQuiz() {
+  if (!state.lastConfig) { goToConfig(); return; }
+  // Revolver las mismas preguntas
+  state.quiz = shuffle(state.lastConfig.quiz);
+  state.current = 0;
+  state.answers = {};
+  state.submitted = false;
+  state.difficulty = state.lastConfig.difficulty;
+  state.timerEnabled = state.lastConfig.timerEnabled;
+  state.timerMinutes = state.lastConfig.timerMinutes;
+ 
+  buildDotProgress();
+  renderQuestion();
+  setupTimer();
+  showScreen('screen-quiz');
+}
+</script>
+</body>
+</html>
